@@ -3,6 +3,7 @@
 **Title:** Pass the Keys
 **Tagline:** See who gets the keyboard on your student tech team, then plan a fairer next sprint.
 **Track:** Education & Opportunity (also entering for Best AI Project)
+**Live demo:** https://jinnat55.github.io/pass-the-keys/
 **Source code:** https://github.com/jinnat55/pass-the-keys
 **Built with:** javascript, three.js, transformers.js, onnxruntime-web, all-minilm-l6-v2, python, git, html, css
 

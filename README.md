@@ -2,6 +2,8 @@
 
 **See who gets the keyboard on your student tech team, then plan a fairer next sprint.**
 
+**Live demo:** https://jinnat55.github.io/pass-the-keys/
+
 Built for the InnovateHER Hackathon (Girls Who Code), Education & Opportunity track.
 
 ![Every file is a key, coloured by who wrote it](docs/screenshots/1-keyboard.png)
