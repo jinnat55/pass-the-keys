@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Pass the Keys: who really gets the keyboard on your team?</title>
+  <meta name="description" content="See who gets the hands-on work on a student tech team, whose code gets rewritten, and how to share the next sprint fairly. Runs entirely in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#keyboard"><img src="favicon.svg" alt="" width="32" height="32"> Pass the Keys</a>
+    <nav aria-label="Sections">
+      <a href="#keyboard">Keyboard</a>
+      <a href="#work">Who does what</a>
+      <a href="#offline">Offline work</a>
+      <a href="#sprint">Next sprint</a>
+      <a href="#why">Why it matters</a>
+    </nav>
+    <button class="btn primary" id="open-data">Use my team</button>
+  </header>
+
+  <main id="main">
+    <section id="keyboard" class="hero" aria-labelledby="hero-title">
+      <div class="hero-head">
+        <div>
+          <p class="eyebrow" id="project-label"></p>
+          <h1 id="hero-title">Who gets the keyboard on your team?</h1>
+          <p class="lede">On student tech teams, girls can end up with the slides while someone else types. Every key here is a file, coloured by who wrote it. Flip the switch to see who holds it now.</p>
+        </div>
+        <div class="insight" aria-live="polite">
+          <label class="me">I am <select id="me"></select></label>
+          <p id="headline"></p>
+          <a class="btn" href="#sprint">Plan a fairer sprint →</a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-bar">
+          <div class="switch" role="radiogroup" aria-label="Colour keys by">
+            <button role="radio" data-mode="first" aria-checked="true">First written by</button>
+            <button role="radio" data-mode="now" aria-checked="false">Who holds it now</button>
+          </div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+        <div id="board" role="img" aria-label="3D keyboard of project files"></div>
+        <div class="stage-foot">
+          <p id="key-info" aria-live="polite">Select a key to see who wrote that file. Drag to tilt the board.</p>
+          <p id="board-note"></p>
+        </div>
+      </div>
+      <details class="table-view">
+        <summary>Show every file as a table</summary>
+        <div class="scroll"><table id="file-table"></table></div>
+      </details>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Who does what</h2>
+      <p class="sub">One commit or one offline task counts as one piece of work. Solid bars are hands-on building; striped bars are support work. Both matter. The question is whether one person always gets the same kind.</p>
+      <div class="people" id="people"></div>
+      <div class="taken" id="taken"></div>
+    </section>
+
+    <section id="offline" aria-labelledby="offline-title">
+      <h2 id="offline-title">The work git never sees</h2>
+      <p class="sub">Slides, notes, soldering and emails leave no commits. Write them in plain words. A small language model on this device sorts them, and you can correct it.</p>
+      <form id="offline-form" class="row-form">
+        <label>Who <select id="off-who"></select></label>
+        <label class="grow">Did what <input id="off-text" maxlength="120" placeholder="e.g. soldered the sensor board" required></label>
+        <button class="btn primary">Add</button>
+      </form>
+      <p class="engine" id="engine" aria-live="polite">Sorter: not loaded yet. It loads from this site when first needed.</p>
+      <ul class="offline-list" id="offline-list"></ul>
+    </section>
+
+    <section id="sprint" aria-labelledby="sprint-title">
+      <h2 id="sprint-title">Pass the keys: plan the next sprint</h2>
+      <p class="sub">List what is left. Say what each person wants to practise. The planner gives hands-on work to the people who have had less of it, and picks a navigator who advises without touching the keyboard.</p>
+      <div class="sprint-grid">
+        <div class="panel">
+          <h3>Tasks left</h3>
+          <ul class="tasks" id="tasks"></ul>
+          <button class="btn" id="add-task" type="button">+ Add task</button>
+        </div>
+        <div class="panel">
+          <h3>I want to practise</h3>
+          <div id="wants"></div>
+          <button class="btn primary wide" id="make-plan" type="button">Make the plan</button>
+        </div>
+      </div>
+      <div id="plan" aria-live="polite"></div>
+    </section>
+
+    <section id="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why this matters</h2>
+      <div class="cards">
+        <article><h3>Organising lands on women</h3><p>In a University of Michigan scenario study (119 people), the same teammate profile was given more management work when it carried a woman's name. Writing leaned the same way, less clearly. Hardware and software did not differ.</p><a href="https://peer.asee.org/32797.pdf" rel="noopener">Strehl and Fowler, ASEE 2019</a></article>
+        <article><h3>Men present the technical part</h3><p>An analysis of over 1,400 first-year engineering students found men more likely to present the technical content. Focus groups described women taking notes and scheduling.</p><a href="https://doi.org/10.18260/1-2--22602" rel="noopener">Meadows and Sekaquaptewa, ASEE 2013</a></article>
+        <article><h3>Asking is not enough</h3><p>In a case study of one team, surveys showed no gender split while an observer saw difficult gender dynamics. A record of the work adds something surveys can miss.</p><a href="https://doi.org/10.1109/te.2018.2820646" rel="noopener">Hirshfield, IEEE Trans. on Education 2018</a></article>
+      </div>
+      <div class="limits">
+        <h3>What this tool cannot tell you</h3>
+        <ul>
+          <li>Commits are not effort. A one-line fix can take a day.</li>
+          <li>Pair work shows only if the commit names a co-author.</li>
+          <li>A rewritten line is not a wrong. It is a reason to talk about it.</li>
+          <li>It never guesses anyone's gender, and it gives no scores or rankings.</li>
+        </ul>
+        <p>Your team data stays in this browser tab and its local storage. The page's security policy blocks it from contacting any other server.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="data-dialog" aria-labelledby="data-title">
+    <form method="dialog" class="close"><button aria-label="Close">✕</button></form>
+    <h2 id="data-title">Use my team</h2>
+    <div class="ways">
+      <div>
+        <h3>Full picture, with rewrites</h3>
+        <p>Download <a href="tools/ptk.py" download>ptk.py</a> (Python, no installs), then run it on your project:</p>
+        <pre><code>python3 ptk.py my-project -o team.json</code></pre>
+        <label class="drop" id="drop">Drop <b>team.json</b> here, or choose it<input type="file" id="file" accept=".json,.txt,application/json,text/plain"></label>
+      </div>
+      <div>
+        <h3>Quick look, nothing to download</h3>
+        <p>Run this in your project folder and paste the output. It cannot show rewrites.</p>
+        <pre><code id="log-cmd"></code></pre>
+        <button class="btn" type="button" id="copy-cmd">Copy command</button>
+        <label class="visually-hidden" for="paste">git log output</label>
+        <textarea id="paste" rows="5" placeholder="Paste the git log output here"></textarea>
+        <button class="btn primary" type="button" id="use-paste">Read it</button>
+      </div>
+    </div>
+    <p class="error" id="data-error" role="alert"></p>
+    <button class="btn" type="button" id="use-example">Back to the example team</button>
+  </dialog>
+
+  <footer><p>Built for the InnovateHER Hackathon. MIT licence.</p></footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

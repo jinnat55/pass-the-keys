@@ -1,0 +1,51 @@
+{
+ "phrases": 53,
+ "model": 46,
+ "keywords": 34,
+ "sure": 41,
+ "sureCorrect": 41,
+ "misses": [
+  {
+   "text": "got the ultrasonic distance readings working",
+   "want": "core",
+   "got": "tests",
+   "flagged": true
+  },
+  {
+   "text": "made the data pipeline that cleans the survey",
+   "want": "core",
+   "got": "tests",
+   "flagged": true
+  },
+  {
+   "text": "found why the motor kept stopping and fixed it",
+   "want": "tests",
+   "got": "core",
+   "flagged": true
+  },
+  {
+   "text": "verified the readings against a thermometer",
+   "want": "tests",
+   "got": "core",
+   "flagged": true
+  },
+  {
+   "text": "tried the app on an old tablet and logged problems",
+   "want": "tests",
+   "got": "interface",
+   "flagged": true
+  },
+  {
+   "text": "ordered parts and tracked the money",
+   "want": "coord",
+   "got": "core",
+   "flagged": true
+  },
+  {
+   "text": "chased people for their updates",
+   "want": "coord",
+   "got": "tests",
+   "flagged": true
+  }
+ ]
+}
